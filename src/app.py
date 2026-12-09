@@ -38,9 +38,21 @@ activities = {
         "schedule": "Mondays, Wednesdays, Fridays, 2:00 PM - 3:00 PM",
         "max_participants": 30,
         "participants": ["john@mergington.edu", "olivia@mergington.edu"]
-    }
+    },
+"Drama Club": {
+    "description": "Learn and perform in school theater productions",
+    "schedule": "Wednesdays, 4:00 PM - 6:00 PM",
+    "max_participants": 15,
+    "participants": ["liam@mergington.edu", "zoe@mergington.edu"]
+},
+"Robotics Team": {
+    "description": "Design, build, and program competition robots",
+    "schedule": "Thursdays, 3:30 PM - 5:30 PM",
+    "max_participants": 10,
+    "participants": ["noah@mergington.edu", "ava@mergington.edu"]
 }
 
+}
 
 @app.get("/")
 def root():
@@ -61,6 +73,9 @@ def signup_for_activity(activity_name: str, email: str):
 
     # Get the specific activity
     activity = activities[activity_name]
+    # Validate student is not already signed up
+    if email in activity["participants"]:
+        raise HTTPException(status_code=400, detail="Student already signed up for this activity")
 
     # Add student
     activity["participants"].append(email)
